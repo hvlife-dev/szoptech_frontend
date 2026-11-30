@@ -17,46 +17,64 @@ pub fn ProjectItemPage() -> impl IntoView {
         // @oskif
         <SeoMetaTags />
 
-        <Suspense fallback=move || view! { <div class="page-container-wide">"Ładowanie..."</div> }>
+        <Suspense fallback=move || {
+            view! { <div class="page-container-wide">"Ładowanie..."</div> }
+        }>
             {move || Suspend::new(async move {
                 let item_data = item_resource.await;
-
                 match item_data {
-                    Some(item) => view! {
-                        <Title text=format!("{} | Sklep Szoptech", item.title) />
-                        <Meta name="description" content=item.description.clone() />
+                    Some(item) => {
 
-                        <div class="page-container">
-                            <a href="/projects" class="back-link">"← Wróć do sklepu"</a>
-                            <div class="card project-card item-link">
-                                <ImageCarousel
-                                    collection_id=item.collection_id.clone()
-                                    record_id=item.id.clone()
-                                    images=item.images.clone()
-                                    alt_text=item.title.clone()
-                                />
+                        view! {
+                            <Title text=format!("{} | Sklep Szoptech", item.title) />
+                            <Meta name="description" content=item.description.clone() />
 
-                                <div class="project-meta">
-                                    <span class="meta-badge type">{item.project_type.clone()}</span>
-                                    {if let Some(comp) = &item.company_name {
-                                        view! { <span class="meta-badge company">{comp.clone()}</span> }.into_any()
-                                    } else {
-                                        view! { <span></span> }.into_any()
-                                    }}
+                            <div class="page-container">
+                                <a href="/projects" class="back-link">
+                                    "← Wróć do sklepu"
+                                </a>
+                                <div class="card project-card item-link">
+                                    <ImageCarousel
+                                        collection_id=item.collection_id.clone()
+                                        record_id=item.id.clone()
+                                        images=item.images.clone()
+                                        alt_text=item.title.clone()
+                                    />
+
+                                    <div class="project-meta">
+                                        <span class="meta-badge type">
+                                            {item.project_type.clone()}
+                                        </span>
+                                        {if let Some(comp) = &item.company_name {
+                                            view! {
+                                                <span class="meta-badge company">{comp.clone()}</span>
+                                            }
+                                                .into_any()
+                                        } else {
+                                            view! { <span></span> }.into_any()
+                                        }}
+                                    </div>
+
+                                    <h2 class="project-title-2">{item.title.clone()}</h2>
+                                    <div
+                                        class="project-desc"
+                                        inner_html=item.description.clone()
+                                    ></div>
                                 </div>
-
-                                <h2 class="project-title-2">{item.title.clone()}</h2>
-                                <div class="project-desc" inner_html=item.description.clone()></div>
                             </div>
-                        </div>
-                    }.into_any(),
+                        }
+                            .into_any()
+                    }
+                    None => {
 
-                    None => view! {
-                        <div class="page-container">
-                            <h1>"Nie znaleziono produktu."</h1>
-                            <a href="/projects">"Wróć do oferty"</a>
-                        </div>
-                    }.into_any()
+                        view! {
+                            <div class="page-container">
+                                <h1>"Nie znaleziono produktu."</h1>
+                                <a href="/projects">"Wróć do oferty"</a>
+                            </div>
+                        }
+                            .into_any()
+                    }
                 }
             })}
         </Suspense>
@@ -76,47 +94,60 @@ pub fn ShopItemPage() -> impl IntoView {
         // @oskif
         <SeoMetaTags />
 
-        <Suspense fallback=move || view! { <div class="page-container-wide">"Ładowanie..."</div> }>
+        <Suspense fallback=move || {
+            view! { <div class="page-container-wide">"Ładowanie..."</div> }
+        }>
             {move || Suspend::new(async move {
                 let item_data = item_resource.await;
-
                 match item_data {
-                    Some(item) => view! {
-                        <Title text=format!("{} | Sklep Szoptech", item.title) />
-                        <Meta name="description" content=item.description.clone() />
+                    Some(item) => {
 
-                        <div class="page-container">
-                            <a href="/shopping" class="back-link">"← Wróć do sklepu"</a>
+                        view! {
+                            <Title text=format!("{} | Sklep Szoptech", item.title) />
+                            <Meta name="description" content=item.description.clone() />
 
-                            <div class="card pricing-card item-link">
-                                <ImageCarousel
-                                    collection_id=item.collection_id.clone()
-                                    record_id=item.id.clone()
-                                    images=item.images.clone()
-                                    alt_text=item.title.clone()
-                                />
+                            <div class="page-container">
+                                <a href="/shopping" class="back-link">
+                                    "← Wróć do sklepu"
+                                </a>
 
-                                <div class="pricing-content">
-                                    <h2 class="project-title-2">{item.title.clone()}</h2>
-                                    <div class="project-desc" inner_html=item.description.clone()></div>
-                                </div>
+                                <div class="card pricing-card item-link">
+                                    <ImageCarousel
+                                        collection_id=item.collection_id.clone()
+                                        record_id=item.id.clone()
+                                        images=item.images.clone()
+                                        alt_text=item.title.clone()
+                                    />
 
-                                <div class="pricing-footer">
-                                    <div class="price-group">
-                                        <span class="price-label">"Cena:"</span>
-                                        <span class="price-value">{item.price.clone()}</span>
+                                    <div class="pricing-content">
+                                        <h2 class="project-title-2">{item.title.clone()}</h2>
+                                        <div
+                                            class="project-desc"
+                                            inner_html=item.description.clone()
+                                        ></div>
+                                    </div>
+
+                                    <div class="pricing-footer">
+                                        <div class="price-group">
+                                            <span class="price-label">"Cena:"</span>
+                                            <span class="price-value">{item.price.clone()}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    }.into_any(),
+                        }
+                            .into_any()
+                    }
+                    None => {
 
-                    None => view! {
-                        <div class="page-container">
-                            <h1>"Nie znaleziono produktu."</h1>
-                            <a href="/shopping">"Wróć do oferty"</a>
-                        </div>
-                    }.into_any()
+                        view! {
+                            <div class="page-container">
+                                <h1>"Nie znaleziono produktu."</h1>
+                                <a href="/shopping">"Wróć do oferty"</a>
+                            </div>
+                        }
+                            .into_any()
+                    }
                 }
             })}
         </Suspense>
@@ -133,51 +164,70 @@ pub fn PricingItemPage() -> impl IntoView {
     });
 
     view! {
-        <Suspense fallback=move || view! { <div class="page-container-wide">"Ładowanie..."</div> }>
+        <Suspense fallback=move || {
+            view! { <div class="page-container-wide">"Ładowanie..."</div> }
+        }>
             {move || Suspend::new(async move {
                 let item_data = item_resource.await;
-
                 match item_data {
-                    Some(item) => view! {
-                        <Title text=format!("{} | Sklep Szoptech", item.title) />
-                        <Meta name="description" content=item.description.clone() />
+                    Some(item) => {
 
-                        <div class="page-container">
-                            <a href="/pricing" class="back-link">"← Wróć do sklepu"</a>
+                        view! {
+                            <Title text=format!("{} | Sklep Szoptech", item.title) />
+                            <Meta name="description" content=item.description.clone() />
 
-                            <div class="card pricing-card item-link">
-                                <ImageCarousel
-                                    collection_id=item.collection_id.clone()
-                                    record_id=item.id.clone()
-                                    images=item.images.clone()
-                                    alt_text=item.title.clone()
-                                />
+                            <div class="page-container">
+                                <a href="/pricing" class="back-link">
+                                    "← Wróć do sklepu"
+                                </a>
 
-                                <div class="pricing-content">
-                                    <h2 class="project-title-2">{item.title.clone()}</h2>
-                                    <div class="project-desc" inner_html=item.description.clone()></div>
-                                </div>
+                                <div class="card pricing-card item-link">
+                                    <ImageCarousel
+                                        collection_id=item.collection_id.clone()
+                                        record_id=item.id.clone()
+                                        images=item.images.clone()
+                                        alt_text=item.title.clone()
+                                    />
 
-                                <div class="pricing-footer">
-                                    <div class="price-group">
-                                        <span class="price-label">"Naprawa do 5 dni roboczych:"</span>
-                                        <span class="price-value">{item.estimated_price.clone()}</span>
+                                    <div class="pricing-content">
+                                        <h2 class="project-title-2">{item.title.clone()}</h2>
+                                        <div
+                                            class="project-desc"
+                                            inner_html=item.description.clone()
+                                        ></div>
                                     </div>
-                                    <div class="price-group">
-                                        <span class="price-label">"Tryb Express (48h):"</span>
-                                        <span class="price-value">{item.express_price.clone()}</span>
+
+                                    <div class="pricing-footer">
+                                        <div class="price-group">
+                                            <span class="price-label">
+                                                "Naprawa do 5 dni roboczych:"
+                                            </span>
+                                            <span class="price-value">
+                                                {item.estimated_price.clone()}
+                                            </span>
+                                        </div>
+                                        <div class="price-group">
+                                            <span class="price-label">"Tryb Express (48h):"</span>
+                                            <span class="price-value">
+                                                {item.express_price.clone()}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    }.into_any(),
+                        }
+                            .into_any()
+                    }
+                    None => {
 
-                    None => view! {
-                        <div class="page-container">
-                            <h1>"Nie znaleziono produktu."</h1>
-                            <a href="/shopping">"Wróć do oferty"</a>
-                        </div>
-                    }.into_any()
+                        view! {
+                            <div class="page-container">
+                                <h1>"Nie znaleziono produktu."</h1>
+                                <a href="/shopping">"Wróć do oferty"</a>
+                            </div>
+                        }
+                            .into_any()
+                    }
                 }
             })}
         </Suspense>

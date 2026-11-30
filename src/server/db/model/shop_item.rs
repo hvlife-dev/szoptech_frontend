@@ -14,16 +14,11 @@ pub struct ShopItem {
     pub base: PocketBase,
     pub id: String,
     pub title: String,
-    pub sub_title: Option<String>,
-    pub tags: Vec<String>,
     pub category: Option<String>,
     pub producer: Option<String>,
     pub description: String,
-    pub pictures: Option<Pictures>,
-    pub specification: Option<Vec<(String, String)>>,
+    pub image: Option<String>,
     pub price: u32,
-    pub quantity: u32,
-    pub is_available: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -5,10 +5,11 @@ use serde::{Deserialize, de::DeserializeOwned};
 
 use crate::server::state::PbResponse;
 
-const API_URL: &'static str = "http://localhost:8090/api/collections";
 
 fn get_url(collection: &str) -> String {
-    String::from(format!("{API_URL}/{collection}/records"))
+    let api_url = std::env::var("API_URL").unwrap();
+
+    String::from(format!("{api_url}/collections/{collection}/records"))
 }
 
 pub async fn get_collection<T>(

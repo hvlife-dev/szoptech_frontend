@@ -89,7 +89,6 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("pricing") view=PricingPage />
                     <Route path=path!("contact") view=ContactPage />
                     <Route path=path!("shopping") view=ShoppingPage2 />
-                    <Route path=path!("test") view=TmpShopItem />
                     <Route path=path!("/client/:id") view=ClientPage />
                     // <Route
                     // path=path!("/store/:id")

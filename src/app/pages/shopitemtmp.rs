@@ -4,10 +4,10 @@ use leptos::{IntoView, component, view};
 use leptos::prelude::*;
 use leptos_router::components::A;
 use leptos_router::hooks::use_params_map;
-use crate::app::components::carousel::ImageCarousel2;
+use crate::app::components::carousel::ImageCarousel;
 use crate::app::components::similarproduct::{SimilarProduct, SimilarProductItem};
 use crate::app::components::spectable::SpecTable;
-use crate::server::service::shop_item_service::{get_shop_item_by_id, get_shop_item_view_by_id};
+use crate::server::service::shop_item_service::{get_shop_item_view_by_id};
 
 
 #[component]
@@ -19,11 +19,11 @@ pub fn TmpShopItem() -> impl IntoView {
         id, 
         |id| async move {
             get_shop_item_view_by_id(id.clone()).await.ok()
-        });
-
+        }
+    );
 
     view! {
-        <div class="page-container shop-item-container">
+        <div class="page-container">
             <A href="/shopping" attr:class="back-link">
                 "← Wróć do sklepu"
             </A>
@@ -38,20 +38,44 @@ pub fn TmpShopItem() -> impl IntoView {
                                 <div class="card">
                                     <section id="produkt" class="product-grid">
                                         <div class="product-col product-gallery">
-                                            <ImageCarousel2
-                                                images=item.images
-                                                alt_text="".to_string()
+                                            <ImageCarousel
+                                                collection_id=item.base.collection_id.clone()
+                                                record_id=item.id.clone()
+                                                images=item.images.clone()
+                                                alt_text=item.title.clone()
                                             />
 
-                                            // Tu dodać
                                             <div class="tag-row">
                                                 <div class="tag">
                                                     <span class="tag-name">"Producent:"</span>
-                                                    <span class="tag-content">{item.producer}</span>
+                                                    {
+                                                        let producer = item.producer;
+                                                        match producer {
+                                                            Some(producer) => {
+                                                                view! { <span class="tag-content">{producer}</span> }
+                                                                    .into_any()
+                                                            }
+                                                            None => {
+                                                                view! { <span class="tag-content">"BRAK"</span> }.into_any()
+                                                            }
+                                                        }
+                                                    }
+
                                                 </div>
                                                 <div class="tag">
                                                     <span class="tag-name">"Kategoria:"</span>
-                                                    <span class="tag-content">{item.category}</span>
+                                                    {
+                                                        let category = item.category;
+                                                        match category {
+                                                            Some(category) => {
+                                                                view! { <span class="tag-content">{category}</span> }
+                                                                    .into_any()
+                                                            }
+                                                            None => {
+                                                                view! { <span class="tag-content">"BRAK"</span> }.into_any()
+                                                            }
+                                                        }
+                                                    }
                                                 </div>
                                             </div>
                                         </div>
@@ -141,32 +165,7 @@ pub fn TmpShopItem() -> impl IntoView {
                             }
                                 .into_any()
                         }
-                        None => {
-
-                            // Tu dodać
-
-                            // <SimilarProduct product=sm_item.clone() />
-                            // <SimilarProduct product=sm_item2.clone() />
-                            // <SimilarProduct product=sm_item.clone() />
-                            // <ImageCarousel
-                            // collection_id=item_tmp.collection_id.clone()
-                            // record_id=item_tmp.id.clone()
-                            // images=item_tmp.images.clone()
-                            // alt_text=item_tmp.title.clone()
-                            // />
-
-                            // Tu dodać
-                            // <div class="tag-row">
-                            // <TagRow />
-
-                            // <SpecTable specification=spec />
-                            // <SimilarProduct product=sm_item.clone() />
-                            // <SimilarProduct product=sm_item2.clone() />
-                            // <SimilarProduct product=sm_item.clone() />
-
-                            view! { <h1>"Nie znaleziono produktu."</h1> }
-                                .into_any()
-                        }
+                        None => view! { <h1>"Nie znaleziono produktu."</h1> }.into_any(),
                     }
                 })}
             </Suspense>

@@ -17,7 +17,7 @@ pub struct ShopItem {
     pub category: Option<String>,
     pub producer: Option<String>,
     pub description: String,
-    pub image: Option<String>,
+    pub images: Vec<String>,
     pub price: u32,
 }
 
@@ -33,5 +33,18 @@ pub struct ShopItemView {
     pub category: Option<String>,
     pub description: String,
     pub specification: Option<Vec<(String, String)>>,
+    pub images: Vec<String>
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SimilarShopItemView {
+    #[serde(flatten)]
+    pub base: PocketBase,
+    pub id: String,
+    pub title: String,
+    pub description: Option<String>,
+    pub price: u32,
+    pub producer: Option<String>,
+    pub category: Option<String>,
     pub images: Vec<String>
 }

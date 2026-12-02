@@ -5,9 +5,10 @@ use leptos::prelude::*;
 use leptos_router::components::A;
 use leptos_router::hooks::use_params_map;
 use crate::app::components::carousel::ImageCarousel;
-use crate::app::components::similarproduct::{SimilarProduct, SimilarProductItem};
+use crate::app::components::similarproduct::{SimilarProduct};
 use crate::app::components::spectable::SpecTable;
-use crate::server::service::shop_item_service::{get_shop_item_view_by_id};
+use crate::server::service::shop_item_service::{get_shop_item_view_by_id, get_shop_items, get_similar_shop_items};
+use crate::server::db::model::shop_item::{ShopItemView,ShopItem};
 
 
 #[component]
@@ -34,6 +35,8 @@ pub fn TmpShopItem() -> impl IntoView {
                     let item_data = item_resource.await;
                     match item_data {
                         Some(item) => {
+                            let item_for_similar = item.clone();
+
                             view! {
                                 <div class="card">
                                     <section id="produkt" class="product-grid">
@@ -152,14 +155,7 @@ pub fn TmpShopItem() -> impl IntoView {
                                                 }
                                             }
                                         </div>
-                                        <section id="polecane-produkty" class="product-col">
-                                            <div class="header">
-                                                <h3 class="section-header">"Podobne produkty"</h3>
-                                            </div>
-                                        // <SimilarProduct product=sm_item.clone() />
-                                        // <SimilarProduct product=sm_item2.clone() />
-                                        // <SimilarProduct product=sm_item.clone() />
-                                        </section>
+                                        <SimilarProductsSection product=item_for_similar />
                                     </div>
                                 </div>
                             }
@@ -170,5 +166,67 @@ pub fn TmpShopItem() -> impl IntoView {
                 })}
             </Suspense>
         </div>
+    }
+}
+
+#[component]
+pub fn SimilarProductsSection(
+    product: ShopItemView
+) -> impl IntoView {
+    let shop_items_resource = Resource::new(
+        || (),
+        |_| get_similar_shop_items()
+    );
+
+
+    view! {
+        <Suspense
+            attr:class="col"
+            fallback=|| {
+                view! { <p>"Ładowanie..."</p> }
+            }
+        >
+            {move || {
+                shop_items_resource
+                    .get()
+                    .map(|result| {
+                        match result {
+                            Ok(items) => {
+                                let mut filtered_items: Vec<_> = items
+                                    .into_iter()
+                                    .filter(|item| { item.id != product.id })
+                                    .collect();
+                                filtered_items
+                                    .sort_by_key(|item| {
+                                        (
+                                            item.category != product.category,
+                                            item.producer != product.producer,
+                                        )
+                                    });
+
+                                view! {
+                                    <section id="polecane-produkty" class="product-col">
+                                        <div class="header">
+                                            <h3 class="section-header">"Podobne produkty"</h3>
+                                        </div>
+                                        {filtered_items
+                                            .into_iter()
+                                            .map(|item| {
+                                                view! { <SimilarProduct product=item.clone() /> }
+                                            })
+                                            .collect_view()}
+                                    </section>
+                                }
+                                    .into_any()
+                            }
+                            Err(e) => {
+
+                                view! { <p>{e.to_string()}</p> }
+                                    .into_any()
+                            }
+                        }
+                    })
+            }}
+        </Suspense>
     }
 }

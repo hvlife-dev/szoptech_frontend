@@ -8,7 +8,6 @@ use crate::server::state::PbResponse;
 
 fn get_url(collection: &str) -> String {
     let api_url = std::env::var("API_URL").unwrap();
-
     String::from(format!("{api_url}/collections/{collection}/records"))
 }
 
@@ -24,6 +23,7 @@ where
     if let Some(expand) = expand {
         url = format!("{}?expand={}", url, expand);
     }
+
 
     let response = reqwest::get(url)
         .await
@@ -58,8 +58,6 @@ where
     if let Some(expand) = expand {
         url = format!("{}?expand={}", url, expand);
     }
-
-    println!("{}",url);
 
     let response = reqwest::get(url)
         .await

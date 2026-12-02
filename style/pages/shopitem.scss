@@ -1,8 +1,8 @@
-@use "./colors" as *;
+@use "../utils" as *;
 
-$shaddow: 4px 4px 20px -2px rgba(29, 32, 33, 0.6);
-$btn-shaddow: 4px 4px 6px -2px rgba(29, 32, 33, 0.6);
-$text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
+$shadow: 4px 4px 20px -2px rgba(29, 32, 33, 0.6);
+$btn-shadow: 4px 4px 6px -2px rgba(29, 32, 33, 0.6);
+$text-shadow: 1px 1px 2px rgba(29, 32, 33, 0.7);
 
 .shop-item-container {
   padding-bottom: 6rem;
@@ -34,7 +34,7 @@ $text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
   .project-title-2 {
     font-size: 26px;
     color: $color-orange;
-    text-shadow: $text-shaddow;
+    text-shadow: $text-shadow;
   }
 
   p,
@@ -77,9 +77,7 @@ $text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
 
   .carousel-container {
     margin-bottom: 0;
-    box-shadow: $shaddow;
-    border: 2px solid $color-bg-overlay;
-    border-left: solid 4px $color-orange;
+    box-shadow: $shadow;
     border-radius: 4px;
   }
 }
@@ -110,7 +108,7 @@ $text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
   font-size: 1.1em;
   color: $color-orange;
   font-weight: 600;
-  text-shadow: $text-shaddow;
+  text-shadow: $text-shadow;
 }
 
 @media (min-width: 420px) {
@@ -132,7 +130,7 @@ $text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
   h1,
   h3 {
     margin: 0;
-    text-shadow: $text-shaddow;
+    text-shadow: $text-shadow;
   }
 }
 
@@ -176,7 +174,7 @@ $text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
   font-size: 1.2rem;
   color: $color-green;
   font-weight: 700;
-  text-shadow: $text-shaddow;
+  text-shadow: $text-shadow;
 }
 
 .btn {
@@ -194,7 +192,7 @@ $text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
   background-color: $color-bg-surface;
   font-size: 0.9rem;
   font-weight: 500;
-  box-shadow: $btn-shaddow;
+  box-shadow: $btn-shadow;
   color: $color-fg-muted;
   border-color: $color-bg-lighter;
 }
@@ -238,7 +236,7 @@ $text-shaddow: 1px 1px 2px rgba(29, 32, 33, 0.7);
 
 .m-text {
   color: orange;
-  text-shadow: $text-shaddow;
+  text-shadow: $text-shadow;
   font-weight: 500;
 }
 
